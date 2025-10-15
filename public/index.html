@@ -3,23 +3,32 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Bank Link Bridge</title>
+  <title>Dividex Bridge</title>
 </head>
 <body>
   <h3>Đang xử lý, vui lòng chờ...</h3>
+
   <script>
     (function () {
-      // Lấy query params (vd: ?status=success&token=abc123)
-      const params = Object.fromEntries(new URLSearchParams(window.location.search));
+      const message = {
+        status: 'success',
+        timestamp: Date.now(),
+        message: 'Bridge page loaded and message sent automatically'
+      };
 
-      // Gửi về WebView trong app
-      if (window.ReactNativeWebView && window.ReactNativeWebView.postMessage) {
-        window.ReactNativeWebView.postMessage(JSON.stringify(params));
-      } else {
-        // fallback (trường hợp debug trên trình duyệt)
-        console.log('Bridge params:', params);
-        document.body.innerHTML = "<pre>" + JSON.stringify(params, null, 2) + "</pre>";
+      // Gửi message tới Flutter WebView
+      function sendMessage() {
+        if (window.ReactNativeWebView && window.ReactNativeWebView.postMessage) {
+          window.ReactNativeWebView.postMessage(JSON.stringify(message));
+        } else {
+          // fallback khi test trên browser
+          console.log('Bridge message:', message);
+          document.body.innerHTML = "<pre>" + JSON.stringify(message, null, 2) + "</pre>";
+        }
       }
+
+      // Gửi ngay khi trang load xong
+      window.onload = sendMessage;
     })();
   </script>
 </body>
