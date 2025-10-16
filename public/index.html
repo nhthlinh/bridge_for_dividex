@@ -18,12 +18,20 @@
 
       // Gửi message tới Flutter WebView
       function sendMessage() {
-        if (window.ReactNativeWebView && window.ReactNativeWebView.postMessage) {
+        // if (window.ReactNativeWebView && window.ReactNativeWebView.postMessage) {
+        //   window.ReactNativeWebView.postMessage(JSON.stringify(message));
+        // } else {
+        //   // fallback khi test trên browser
+        //   console.log('Bridge message:', message);
+        //   document.body.innerHTML = "<pre>" + JSON.stringify(message, null, 2) + "</pre>";
+        // }
+
+        if (window.FlutterChannel && window.FlutterChannel.postMessage) {
+          window.FlutterChannel.postMessage(JSON.stringify(message));
+        } else if (window.ReactNativeWebView && window.ReactNativeWebView.postMessage) {
           window.ReactNativeWebView.postMessage(JSON.stringify(message));
         } else {
-          // fallback khi test trên browser
           console.log('Bridge message:', message);
-          document.body.innerHTML = "<pre>" + JSON.stringify(message, null, 2) + "</pre>";
         }
       }
 
